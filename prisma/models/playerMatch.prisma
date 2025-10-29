@@ -1,0 +1,11 @@
+model PlayerMatches {
+    player   Player     @relation(fields: [playerId], references: [id])
+    playerId String 
+
+    match    Match      @relation(fields: [matchId], references: [id])
+    matchId  String
+
+    @@id([playerId, matchId])
+    score    Int        @default(0)
+    joinAt   DateTime   @default(now())
+ }

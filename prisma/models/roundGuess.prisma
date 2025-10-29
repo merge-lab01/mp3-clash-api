@@ -1,0 +1,12 @@
+model RoundGuess {
+    roundId     String
+    round       Round @relation(fields: [roundId], references: [id])
+
+    playerId    String 
+    player      Player @relation(fields: [playerId], references: [id])
+
+    @@id([roundId, playerId])
+    guessText   String 
+    isCorrect   Boolean?
+    createdAt   DateTime   @default(now())
+}

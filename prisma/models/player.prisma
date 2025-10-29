@@ -1,0 +1,18 @@
+model Player {
+    id          String      @id @default(uuid())
+    email       String      @unique
+    nickname    String?     @unique
+    playerType  PlayerType  @default(GUEST)
+    createdAt   DateTime    @default(now())
+    updatedAt   DateTime    @updatedAt
+
+    matchesWon      Match[] @relation("MatchWinner")
+    matches         PlayerMatches[]
+    roundsWon       Round[]
+    roundGuesses    RoundGuess[]
+}
+
+enum PlayerType {
+    GUEST
+    REGISTERED
+}

@@ -1,0 +1,33 @@
+model Round {
+    id          String      @id @default(uuid())
+    match       Match       @relation(fields: [matchId], references: [id])
+    matchId     String
+    roundNumber Int
+    trackId     String
+    trackName   String 
+    artistName  String 
+    previewUrl  String      
+    status      RoundStatus @default(IN_PROGRESS)
+    outcome     Outcome? 
+
+    winnerId    String?
+    winner      Player?     @relation(fields: [winnerId], references: [id])
+
+    createdAt   DateTime    @default(now())
+    finished    DateTime?
+
+    roundGuesses RoundGuess[]  
+
+    @@unique([matchId, roundNumber])
+}
+
+enum RoundStatus {
+    IN_PROGRESS
+    FINISHED
+}
+
+enum Outcome {
+    CORRECT_GUESS
+    TIME_UP
+    SKIPPED
+}
